@@ -1,0 +1,76 @@
+:root{--reading:#bbcddd;--gutter:clamp(18px,3vw,44px);--fa:Tahoma,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+.shell{width:min(1200px,94%)}
+.topbar{z-index:20}
+.language-btn,.header-actions button,.lab-actions .btn,.lab-links button,.choices button{min-height:44px}
+.language-btn{font-size:12px}
+.academy-hero{isolation:isolate;position:relative;padding:34px 0 32px;overflow:hidden}
+.academy-hero:before{content:"";position:absolute;inset:0 0 0 41%;z-index:-1;background:url(../assets/labs/climb-lab-stitch.png) center 51%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 32%,#000 86%,transparent),linear-gradient(transparent,#000 17%,#000 86%,transparent);mask-composite:intersect}
+.academy-hero h1,.lesson h1{font-size:clamp(42px,4.7vw,68px);letter-spacing:-.05em;line-height:1.02;margin:0}
+.academy-hero h1 span,.lab-card-body small,.brief b,.lab-links button:last-child{color:var(--cyan2)}
+.academy-hero p,.brief,.lesson p{color:var(--reading);font-size:16px;line-height:1.6}
+.academy-hero p{max-width:min(46%,440px);margin:16px 0 22px}
+.lab-actions,.lab-links,.lab-index{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-actions .btn{font-size:14px;padding:0 20px}
+.lab-index,.lab-links{justify-content:space-between}
+.library-grid .lab-card:first-child{border-color:#37879a!important}
+.lab-card-body{display:flex;flex:1;flex-direction:column;gap:12px;padding:16px}
+.lab-card-body h2{font-size:20px;margin:0 0 4px;letter-spacing:-.025em}
+.lab-card-body small{font-size:13px}
+.lab-card-body p{font-size:14px;line-height:1.5;margin:0;color:var(--reading)}
+.language-fa .lab-card-body p,.language-fa .lab-index small{font-size:15px}
+.lab-cover .cdi{height:100%;padding:5%;background:#091624}
+.lab-index{margin:12px 0 18px}
+.lab-index h2{font-size:24px;letter-spacing:-.035em;margin:0}
+.lab-index small,.lesson small,.detail-copy>p,.progress-columns .fine-note{font-size:13px;color:var(--reading)}
+.lab-links{margin-top:auto;gap:4px;border-top:1px solid var(--line);padding-top:6px}
+.lab-links button{background:none;border:0;padding:0 2px;color:var(--text);font-size:14px;font-weight:600;cursor:pointer}
+.lab-links button:hover{text-decoration:underline;text-underline-offset:5px}
+.brief strong{color:var(--text);font-size:20px}
+.detail-copy .eyebrow,.lesson .eyebrow{color:var(--cyan2);font-size:13px}
+.lesson{display:grid;grid-template-columns: minmax(300px,1fr) 1.15fr;gap:var(--gutter);align-items:center;padding:var(--gutter) 0;max-width:1060px;margin:auto}
+.lesson svg{width:100%;max-height:52vh}
+.lesson h1{font-size:clamp(28px,3.2vw,46px);line-height:1.14;margin-top:18px}
+.lesson small{display:block;margin-top:18px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.choices button{font:600 19px var(--mono);padding:12px 0}
+.choices [data-result=correct]{color:var(--green);border-color:currentColor;opacity:1}
+.choices [data-result=retry]{color:var(--amber);border-color:currentColor}
+.lesson .result{min-height:3.4em;color:var(--text)}
+.progress-columns .empty-state,.stats-grid small,.activity-name span,.achievement small,.profile-setting p,.profile-footnote{color:var(--reading);font-size:14px;line-height:1.6}
+.progress-heading p{max-width:680px}
+.progress-columns .activity-item{grid-template-columns:auto 1fr auto}
+.progress-columns img{border-radius:6px;object-fit:cover}
+.progress-columns h2{font-size:21px;margin:0 0 16px}
+.progress-columns .btn{margin-top:16px}
+.heading-control{display:flex;gap:12px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.heading-control bdi{font:600 16px var(--mono);color:var(--cyan2)}
+.heading-control .btn{min-height:44px;font-size:13px;width:auto}
+.stats-grid .stat-card{border-radius:14px}
+.language-fa [dir=auto],.language-fa :is(.progress-heading,.progress-columns,.stats-grid,.profile-settings,.profile-footnote) :is(p,h1,h2,small,span,strong):not(.stat-icon){font-family:var(--fa);letter-spacing:normal;line-height:1.9;unicode-bidi:plaintext}
+.language-fa .lesson h1{line-height:1.55}
+.footer{font-size:11px;margin-top:34px}
+@media(max-width:700px){
+ .shell{width:100%}
+ .academy-hero{padding:24px 0}
+ .academy-hero:before{inset:0 -14% auto 36%;height:140px;opacity:.58}
+ .academy-hero h1{font-size:clamp(28px,8vw,43px);text-shadow:0 1px 10px var(--bg)}
+ .academy-hero p{max-width:none;font-size:15px;margin:20px 0 16px}
+ .lab-cover{aspect-ratio:16/9}
+ .lab-card-body{padding:16px 18px 8px}
+ .lab-actions{gap:8px}
+ .lab-actions .btn{font-size:13px;padding:0 12px}
+ .lab-index{gap:6px}
+ .lesson{grid-template-columns:1fr;gap:10px;padding:8px 0}
+ .lesson svg{height:min(28vh,240px)}
+ .heading-control{gap:8px;font-size:13px;margin:10px 0}
+ .heading-control .btn{padding:6px;font-size:12px}
+ .lesson .lab-actions .btn{width:auto;flex:1}
+ .lesson h1{margin-top:10px;font-size:25px}
+ .lesson p,.brief{font-size:15px;margin:10px 0}
+ .lesson .result{min-height:0}
+ .lesson small{margin-top:10px}
+ .choices button{font-size:16px}
+ .mobile-nav small{font-size:12px}
+ .header-actions .language-btn{font-size:10px;padding:4px 7px}
+}

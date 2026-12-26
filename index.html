@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/components.css?v=20261227">
   <link rel="stylesheet" href="css/responsive.css?v=20261227">
   <link rel="stylesheet" href="css/gaming.css?v=20261227">
+  <link rel="stylesheet" href="css/academy.css?v=1">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <div class="shell">
@@ -27,6 +29,10 @@
   <nav class="mobile-nav" aria-label="Mobile navigation"><button data-nav="play" class="active"><span>✈</span><small>Academy</small></button><button data-nav="progress"><span>◷</span><small>Progress</small></button><button data-nav="profile"><span>◉</span><small>Profile</small></button></nav>
   <dialog id="settingsDialog" class="dialog"><div class="dialog-head"><strong data-i18n="settings">SETTINGS</strong><button id="closeSettings" class="icon-btn" aria-label="Close settings">✕</button></div><div class="dialog-body"><div class="setting"><span><strong data-i18n="sound">Sound</strong><br><small class="muted" data-i18n="soundNote">Reserved for the shell and future native games</small></span><button id="soundToggle" class="switch" aria-label="Toggle sound" aria-pressed="true"></button></div><div class="setting"><span><strong data-i18n="reducedMotion">Reduced motion</strong><br><small class="muted" data-i18n="motionNote">Minimize interface animation</small></span><button id="motionToggle" class="switch" aria-label="Toggle reduced motion" aria-pressed="false"></button></div><div><div class="eyebrow settings-data" data-i18n="progressData">Progress data</div><div class="actions"><button id="exportBtn" class="btn" data-i18n="export">EXPORT JSON</button><button id="importBtn" class="btn" data-i18n="import">IMPORT JSON</button><button id="resetBtn" class="btn btn-danger" data-i18n="reset">RESET PROGRESS</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="js/core/storage.js?v=20261227"></script><script src="js/core/scoring.js?v=20261227"></script><script src="js/core/progress.js?v=20261227"></script><script src="js/core/missions.js?v=20261227"></script><script src="js/core/achievements.js?v=20261227"></script><script src="js/core/registry.js?v=20261227"></script><script src="js/app.js?v=20261227"></script>
+  <script src="js/core/storage.js?v=20261227"></script><script src="js/core/scoring.js?v=20261227"></script><script src="js/core/progress.js?v=20261227"></script><script src="js/core/missions.js?v=20261227"></script><script src="js/core/achievements.js?v=20261227"></script><script src="js/core/registry.js?v=20261227"></script>
+  <script src="js/vor-math.js"></script>
+  <script src="js/vor-hero.js"></script>
+  <script src="js/flight-route.js"></script>
+  <script src="js/app.js?v=20261229"></script>
 </body>
 </html>

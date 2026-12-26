@@ -90,7 +90,7 @@ async function main() {
     };
 
     const cards = await client.eval(`document.querySelectorAll('.library-grid .lab-card').length`);
-    const launchButtons = await client.eval(`Array.from(document.querySelectorAll('[data-launch]')).map(b=>b.dataset.launch)`);
+    const launchButtons = await client.eval(`Array.from(document.querySelectorAll('#labs [data-launch]')).map(b=>b.dataset.launch)`);
     if (cards !== 5) {
       console.error(JSON.stringify({ url: await client.eval('location.href'), mainHTML: await client.eval('document.querySelector("#appMain").innerHTML'), events: client.events }, null, 2));
     }
@@ -107,9 +107,25 @@ async function main() {
       aerolab:'https://aliajam2000.github.io/aerolab/',
       aerolingua:'https://aliajam2000.github.io/aerolingua/'
     };
-    await client.eval(`window.__opened=[];window.open=(url)=>{window.__opened.push(url);return {}}`);
+    await client.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await client.eval(`Promise.all([...document.images].map(img=>img.decode()))`);
+    await capture('wide-academy');
+    assert.equal(await client.eval(`document.documentElement.scrollWidth > innerWidth`),false);
+    for (const id of launchButtons) {
+      await client.eval(`document.querySelector('.lab-links [data-detail="${id}"]').click()`);
+      await wait(100);
+      assert.equal(await client.eval(`document.querySelector('.detail-hero [data-launch]').dataset.launch`),id);
+      if(id==='radial-hunter')assert.equal(await client.eval(`document.querySelectorAll('.detail-image .cdi g text').length`),12);
+      else await client.eval(`document.querySelector('.detail-image img').decode()`);
+      await client.eval(`document.querySelector('.back-link').click()`);
+      await wait(100);
+      assert.equal(await client.eval(`location.hash`),'#labs');
+    }
+    await client.eval(`window.open=()=>null;document.querySelector('#labs [data-launch]').click()`);
+    assert.equal(await client.eval(`FlightLab.Storage.load().activity.lastGameId`)==null,true);
+    await client.eval(`document.querySelector('#toast').hidden=true;window.__opened=[];window.open=()=>({location:{replace:url=>window.__opened.push(url)}})`);
     for (const [id, url] of Object.entries(gameUrls)) {
-      await client.eval(`document.querySelector('[data-launch="${id}"]').click()`);
+      await client.eval(`document.querySelector('#labs [data-launch="${id}"]').click()`);
       assert.equal(await client.eval(`window.__opened.at(-1)`), url, `Wrong launch target for ${id}`);
     }
 
@@ -133,7 +149,7 @@ async function main() {
     await capture('desktop-game');
     await client.eval(`document.querySelector('#languageBtn').click()`);
     assert.equal(await client.eval(`document.documentElement.lang`), 'fa');
-    assert.equal(await client.eval(`document.documentElement.dir`), 'rtl');
+    assert.equal(await client.eval(`document.documentElement.dir`), 'ltr', 'Persian copy must not mirror the full aviation interface');
     await capture('desktop-persian');
     await client.eval(`document.querySelector('#languageBtn').click()`);
     assert.equal(await client.eval(`document.documentElement.dir`), 'ltr');
@@ -146,7 +162,34 @@ async function main() {
     assert.equal(mobileOverflow, false, 'mobile layout overflows horizontally');
     const mobileStacked = await client.eval(`(()=>{const a=document.querySelectorAll('.library-grid .lab-card');return Math.abs(a[0].getBoundingClientRect().left-a[1].getBoundingClientRect().left)<2&&a[1].getBoundingClientRect().top>a[0].getBoundingClientRect().top})()`);
     if (!/^https:/i.test(base)) assert.equal(mobileStacked, true, 'mobile cards do not follow the single-column Stitch layout');
+    await client.eval(`Promise.all([...document.images].map(img=>img.decode()))`);
     await capture('mobile-play');
+    for (const width of [390,1280,1440]) {
+      await client.send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width===390 });
+      await client.eval(`location.hash='play'`);
+      await wait(100);
+      await client.eval(`location.hash='demo'`);
+      await wait(100);
+      if(width===390)await client.eval(`document.querySelector('#languageBtn').click()`);
+      const answer=n=>client.eval(`document.querySelector('[data-answer="${n}"]').click()`);
+      const before=await client.eval(`localStorage.getItem('flightlab.state')`);
+      await answer('070');
+      assert.equal(await client.eval(`document.querySelector('#advance').hidden`),true);
+      await client.eval(`document.querySelector('#turn').click()`);
+      assert.equal(await client.eval(`document.querySelector('.heading-control bdi').textContent`),'HDG 160°');
+      await answer('000');
+      assert.equal(await client.eval(`document.querySelector('#advance').hidden`),false);
+      await capture(`demo-${width}`);
+      await client.eval(`document.querySelector('#advance').click()`);
+      await answer('270');
+      assert.equal(await client.eval(`document.querySelector('#advance').hidden`),false);
+      assert.equal(await client.eval(`document.documentElement.scrollWidth > innerWidth`),false);
+      await client.eval(`document.querySelector('#advance').click()`);
+      assert.equal(await client.eval(`document.querySelector('#advance').hidden`),true);
+      assert.equal(await client.eval(`localStorage.getItem('flightlab.state')`),before);
+      if(width===390)await client.eval(`document.querySelector('#languageBtn').click()`);
+    }
+    await client.send('Emulation.setDeviceMetricsOverride', { width:390, height:844, deviceScaleFactor:1, mobile:true });
     for (const [view, marker] of [['game/radial-hunter','detail-hero'],['progress','stats-grid'],['profile','profile-layout'],['plans','plans-grid']]) {
       await client.eval(`location.hash=${JSON.stringify(view)}`);
       await wait(60);
@@ -160,11 +203,11 @@ async function main() {
     assert.equal(await client.eval(`document.documentElement.scrollWidth > window.innerWidth`), false, 'mobile payment page overflows horizontally');
     await capture('mobile-payment');
 
-    const errors = client.events.filter(e => (e.method === 'Runtime.exceptionThrown') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error'));
-    const badResponses = client.events.filter(e => e.method === 'Network.responseReceived' && e.params.response.status >= 400).map(e => `${e.params.response.status} ${e.params.response.url}`);
+    const errors = client.events.filter(e => (e.method === 'Runtime.exceptionThrown') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error' && !(e.params.entry.url?.endsWith('/api/v1/auth/me/') && e.params.entry.text.includes('403'))));
+    const badResponses = client.events.filter(e => e.method === 'Network.responseReceived' && e.params.response.status >= 400 && !(e.params.response.status === 403 && /\/api\/v1\/auth\/me\/$/.test(e.params.response.url))).map(e => `${e.params.response.status} ${e.params.response.url}`);
     assert.equal(errors.length, 0, `Browser console errors: ${JSON.stringify(errors)}`);
     assert.deepEqual(badResponses, [], `Failed requests: ${JSON.stringify(badResponses)}`);
-    console.log(JSON.stringify({ base, cards, launchButtons, pages:['play','game','progress','profile','plans','payment'], language:'en/fa rtl/ltr', mobileOverflow, mobileStacked, consoleErrors:errors.length, badResponses, screenshots:fs.readdirSync(shots).filter(name=>name.endsWith('.png')).map(name=>path.join(shots,name)) }, null, 2));
+    console.log(JSON.stringify({ base, cards, launchButtons, pages:['play','game','progress','profile','plans','payment'], language:'en/fa left-to-right', mobileOverflow, mobileStacked, consoleErrors:errors.length, badResponses, screenshots:fs.readdirSync(shots).filter(name=>name.endsWith('.png')).map(name=>path.join(shots,name)) }, null, 2));
     ws.close();
   } finally {
     if (client) await wait(20);

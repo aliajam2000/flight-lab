@@ -1,0 +1,107 @@
+#vor-bench,#flight{--panel:#0d1b2d;--line:#1f334a;--text:#eaf2f8;--muted:#9db0c3;--amber:#ffb547;--green:#4ade80;--red:#ff6b6b}
+.shell .topbar{background:var(--bg)}
+html{scroll-padding-top:80px}
+.shell .topbar{backdrop-filter:none}
+.topbar button,.shell .footer button,.jump,#vor-reset,.leg-actions a,.leg-options button,#vor-bench button,.lab-links button{min-width:44px;min-height:44px}
+.topbar .brand,.back-link,.mobile-nav button{min-height:44px}
+.topbar .brand{display:inline-flex;align-items:center}
+button.jump,#vor-reset,.leg-actions a{display:inline-flex;align-items:center;background:none;border:0;color:var(--cyan);font-size:14px;font-weight:600;padding:0 4px}
+.jump:hover,.leg-actions a:hover,#vor-reset:hover{text-decoration:underline;text-underline-offset:4px}
+.kicker,.task-line,#radial,.gauge,.waypoints button{font:600 14px/1.35 var(--mono);letter-spacing:.04em}
+.kicker{color:var(--cyan);text-transform:uppercase}
+#vor-bench{display:grid;grid-template-columns:40% 60%;grid-template-rows:auto 1fr;align-items:start;padding:40px 0;min-height:510px;border-bottom:1px solid var(--line)}
+.intro,.task{padding-right:24px}
+#flight-title{font:700 clamp(38px,3.8vw,56px)/1.04 var(--sans);letter-spacing:-.045em;margin:16px 0}
+#flight-title em{font-style:normal;color:var(--cyan)}
+#vor-bench p,#flight p{font-size:16px;line-height:1.5;margin:4px 0;color:var(--reading)}
+#appMain :is(p,.brief)[lang=fa],.language-fa .footer [data-i18n=footerText]{font-family:var(--fa);line-height:1.9;unicode-bidi:plaintext}
+.task{margin-top:16px}
+.task-line{display:flex;align-items:center;justify-content:space-between;color:var(--amber);text-transform:uppercase}
+#vor-bench #instruction p:first-child{font-size:20px;font-weight:600;color:var(--text)}
+#instruction small{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+#predictions,#finish,.leg-options,.leg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+#vor-bench .btn,#decision .btn{width:auto;font-size:14px;padding:8px 14px}
+#predictions button:disabled,.leg-options button:disabled{opacity:1;color:var(--muted);cursor:default}
+#predictions [aria-pressed=true]:disabled,.leg-options [aria-pressed=true]:disabled{border-color:var(--amber);color:var(--amber)}
+#vor-bench[data-stage=done] [data-predict=stays]:disabled,.leg-options button.answer-key:disabled{border-color:var(--green);color:var(--green)}
+.sr-vor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.instruments{grid-column:2;grid-row:1/3;align-self:center;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:center;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.map-wrap{position:relative}
+#vor-map,.cdi{width:100%;display:block;font-family:var(--mono)}
+#trainer{color:var(--text);touch-action:none;cursor:grab}
+#trainer:active{cursor:grabbing}
+#trainer:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#vor-bench:not([data-stage=find]) #trainer{cursor:default;pointer-events:none}
+#radial{position:absolute;left:4px;top:4px;font-size:18px;color:var(--cyan);pointer-events:none}
+.gauge{display:grid;text-align:center;gap:8px;color:var(--text)}
+.gauge label{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted)}
+.gauge output,#cdi-reading{color:var(--cyan)}
+#hdg{accent-color:var(--cyan);width:100%;height:44px;min-width:0;margin:0}
+#flight{padding:32px 0}
+#flight h2{margin:0;font-size:28px;letter-spacing:-.035em}
+.waypoints{display:grid;grid-template-columns:repeat(5,1fr);margin:20px 0;position:relative}
+.waypoints:before{content:'';position:absolute;left:10%;right:10%;top:19px;height:1px;background:#416078}
+.waypoints svg{position:absolute;top:0;left:calc(10% + var(--leg)*20% - 19px);width:38px;pointer-events:none;transition:left .4s,top .4s}
+.waypoints button{display:grid;justify-items:center;gap:6px;border:0;color:var(--muted);background:none;position:relative;padding:0 0 8px;transition:color .15s}
+.waypoints span{display:grid;place-items:center;width:38px;height:38px;border:1px solid #416078;background:var(--bg);border-radius:50%;margin-bottom:4px}
+.waypoints small{font:400 14px var(--sans);letter-spacing:0}
+.waypoints [aria-selected=true],.waypoints button:hover{color:var(--cyan)}
+.waypoints [aria-selected=true] span{color:var(--bg);background:var(--cyan);border-color:var(--cyan)}
+#decision{background:var(--panel);display:grid;grid-template-columns:32% 1fr;border-radius:12px;overflow:hidden;align-items:center}
+.leg-art{position:relative;height:100%;min-height:220px}
+.leg-art>:is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cargo{padding:20px;background:#0a1726;min-height:100%;font:14px/1.5 var(--mono)}
+.cargo svg,.cargo input{width:100%;display:block}
+.cargo input{height:44px;accent-color:var(--cyan);margin:0}
+.cargo small{font-size:14px;color:var(--muted)}
+.cargo label{display:flex;justify-content:space-between}
+.cargo [data-limit=outside]{color:var(--amber)}
+.cargo [data-limit=inside]{color:var(--green)}
+#flight .cargo p{font-size:14px}
+.leg-art .cdi{padding:16px}
+.leg-body{padding:24px 32px}
+.leg-body h3{font-size:24px;margin:6px 0 10px}
+.leg-options button{transition:border-color .15s}
+.reason:not(:empty){margin-top:16px;animation:explain .4s ease-out}
+@keyframes explain{from{opacity:.2;transform:translateY(4px)}}
+.leg-actions{gap:24px}
+.activity-item :is(img,.cdi){width:64px;height:54px;object-fit:cover;border-radius:8px}
+.detail-image .cdi{height:100%;max-height:360px}
+.footer [data-i18n=footerText]{font-size:14px;letter-spacing:0;text-transform:none;font-family:var(--sans);line-height:1.6}
+html.reduce-motion{scroll-behavior:auto}
+@media(max-width:1023px){
+ #vor-bench{grid-template-columns:1fr 1fr;padding:24px 0;min-height:0}
+ .instruments{grid-column:1/-1;grid-row:2;margin-top:16px}
+ .task{grid-column:2;grid-row:1;margin:0;padding:0}
+ .map-wrap{width:min(100%,400px);justify-self:center}
+ .gauge .cdi{max-width:240px;justify-self:center}
+ .leg-body{padding:20px}
+}
+@media(max-width:700px){html{scroll-padding-bottom:80px}}
+@media(max-width:639px){
+ .shell .topbar{height:64px;grid-template-columns:auto 1fr;gap:4px}
+ .topbar .brand{gap:4px}.topbar .brand strong{font-size:12px}.topbar .brand-mark{width:22px}
+ .header-actions{gap:2px}.header-actions .icon-btn{width:44px}
+ #vor-bench{display:flex;flex-direction:column;align-items:stretch;padding:20px 0}
+ .intro{padding:0;position:relative}
+ .intro .jump{position:absolute;top:-12px;right:0}
+ #flight-title{font-size:35px;margin:14px 0 8px}
+ #vor-bench p{font-size:14px}
+ .instruments{grid-template-columns:1fr;padding:8px;gap:4px}
+ .map-wrap{max-width:clamp(286px,33vh,320px)}
+ #instruction small{display:none}
+ .gauge{grid-template-columns:46% 1fr;gap:2px 8px;align-items:center}
+ .gauge .cdi{grid-column:1;grid-row:1/5}
+ .gauge label{margin-top:6px;letter-spacing:0}
+ .task{margin-top:8px}
+ #vor-bench #instruction p:first-child{font-size:17px}
+ #vor-bench .btn{padding-inline:10px}
+ .waypoints{grid-template-columns:1fr;gap:4px}
+ .waypoints:before{top:20px;bottom:20px;left:19px;height:auto;width:1px}
+ .waypoints svg{left:0;top:calc(5px + var(--leg)*52px);transform:rotate(90deg)}
+ .waypoints button{grid-template-columns:44px 1fr 1fr;align-items:center;justify-items:start;min-height:48px;padding:0}
+ .waypoints span{margin:0}
+ #decision{grid-template-columns:1fr}
+ .leg-art{min-height:144px}.leg-art img{object-fit:contain;background:#071421}
+ #flight h2{font-size:24px}
+}
